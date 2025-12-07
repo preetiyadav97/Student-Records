@@ -1,0 +1,30 @@
+{% extends "show.html" %}
+{% load static %}
+{% block title %}Table{% endblock title %}
+{% block body %}
+  
+
+<h2>Add new student details </h2>
+
+<form action="" method="Post">
+  {% if obj %}
+  {% csrf_token %}
+    
+  <label for="fname">Roll No.<br>
+  <input type="number" id="roll" name="roll" value= {{obj.roll}}><br>
+  <br>
+  <label for="lname">Name :</label><br>
+  <input type="text" id="name" name="name" value= {{obj.name}}><br>
+  <br>
+  <label for="lname">Subject :</label><br>
+  <input type="text" id="sub" name="sub" value= {{obj.sub}}><br>
+  <br>
+  <label for="lname">Marks:</label><br>
+  <input type="number" id="marks" name="marks" value= {{obj.marks}}><br>
+  {% endif %}
+  <br>
+    <input type="submit" value="Submit">
+</form>
+
+
+{% endblock body %}

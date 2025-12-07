@@ -1,0 +1,23 @@
+{% extends "show.html" %}
+
+{% block body %}
+
+<h2>Add new student details </h2>
+
+<form action="" method="POST">
+  {% csrf_token %}
+  <label for="fname">Roll No.<br>
+  <input type="number" id="roll" name="roll"><br>
+  <br>
+  <label for="lname">Name :</label><br>
+  <input type="text" id="name" name="name"><br>
+  <br>
+  <label for="lname">Subject :</label><br>
+  <input type="text" id="sub" name="sub"><br>
+  <br>
+  <label for="lname">Marks:</label><br>
+  <input type="number" id="marks" name="marks"><br>
+  <br>
+  <input type="submit" value="Submit"> 
+</form>
+{% endblock body %}

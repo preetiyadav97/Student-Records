@@ -1,0 +1,93 @@
+{% extends "show.html" %}
+{% load static %}
+{% block title %}Table{% endblock title %}
+{% block CSS %}
+table {
+  font-family: arial, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #dddddd;
+  text-align: left;
+  padding: 8px;
+}
+
+tr:nth-child(even) {
+  background-color: #dddddd;
+}
+
+.button {
+    border: none;
+    color: white;
+    padding: 10px 32px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 16px;
+    margin: 2px;
+    transition-duration: 0.4s;
+    cursor: pointer;
+  }
+  
+  .button1 {
+    background-color: white; 
+    color: black; 
+    border: 2px solid #04AA6D;
+  }
+  
+  .button1:hover {
+    background-color: #04AA6D;
+    color: white;
+  }
+  
+  .button2 {
+    background-color: white; 
+    color: black; 
+    border: 2px solid #008CBA;
+  }
+  
+  .button2:hover {
+    background-color: #008CBA;
+    color: white;
+  }
+  
+{% endblock CSS %}
+
+
+{% block body %}
+<h1 style="text-align: center">Student Data </h1>
+<br>
+<form method="post">
+    {% csrf_token %}
+    <table>
+    <tr>
+        <th>Roll No.</th>
+        <th>Name</th>
+        <th>Subject</th>
+        <th>Marks</th>
+        <th>Edit | Delete </th>
+    </tr>
+    {% for i in data %}
+    <tr>
+       
+        <td>{{i.roll}}</td>
+        <td>{{i.name}}</td>
+        <td>{{i.sub}}</td>
+        <td>{{i.marks}}</td>
+        <td><button class="button button1"><a href='http://127.0.0.1:8000/app/up/{{i.id}}'>Edit</a></button>| <button class="button button1"><a href='http://127.0.0.1:8000/app/del/{{i.id}}'>Delete</a></button></td>
+  
+      
+    </tr>
+    {% endfor %}
+    
+
+
+
+    </table>
+    <br>
+    <button class="button button2"><a href='http://127.0.0.1:8000/app/cr/'>Add</a></button>
+</form>
+{% endblock body %}
+
