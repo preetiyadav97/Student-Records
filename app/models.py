@@ -1,13 +1,11 @@
 from django.db import models
 
 # Create your models here.
-class Table(models.Model):
-    roll=models.PositiveIntegerField()
+class Tabledetail(models.Model):
     name=models.CharField(max_length=300)
-    sub=models.CharField(max_length=200)
-    marks = models.IntegerField()
-    
+    profile=models.CharField(max_length=200)
+    phone = models.IntegerField()
+    salary=models.IntegerField()
     
     def __str__(self): 
         return self.name 
-    

@@ -1,32 +1,29 @@
 from django.shortcuts import render,HttpResponse,redirect
-from .admin import Table
+from .admin import Tabledetail
 
-# Create your views here.
-# def index(request):
-#     return HttpResponse('hy this for testing ')
-def index(request):
-    return render(request,'index.html')
+
+
 
 def show(request):
     return render(request,'show.html')
 
 def table(request):
-    data = Table.objects.all()
+    data = Tabledetail.objects.all()
     context= {'data':data}
     return render(request,'table.html',context)
 
 def update(request,pk):
-    obj=Table.objects.get(id=pk)
+    obj=Tabledetail.objects.get(id=pk)
     if request.method=="POST":
-        roll=request.POST.get('roll')
         name=request.POST.get('name')
-        subject=request.POST.get('sub')
-        marks=request.POST.get('marks')
+        phone=request.POST.get('phone')
+        profile=request.POST.get('profile')
+        salary=request.POST.get('salary')
 
         obj.name=name
-        obj.roll=roll
-        obj.sub=subject
-        obj.marks=marks
+        obj.phone=phone
+        obj.profile=profile
+        obj.salary=salary
         obj.save()
         return redirect('table')
     det={'obj':obj}
@@ -34,21 +31,21 @@ def update(request,pk):
 
 def create(request):
     if request.method =="POST":
-        roll=request.POST['roll']
         name=request.POST['name']
-        sub=request.POST['sub']
-        marks=request.POST['marks']
+        phone=request.POST['phone']
+        profile=request.POST['profile']
+        salary=request.POST['salary']
         
-        detail=Table(roll=roll,name=name,sub=sub,marks=marks)
+        detail=Tabledetail(phone=phone,name=name,salary=salary,profile=profile)
         detail.save()
         return redirect('table')
     return render(request,'create.html')
 
 
 def delete(request,pk):
-    obj=Table.objects.get(id=pk)
+    obj=Tabledetail.objects.get(id=pk)
     obj.delete()
-    data = Table.objects.all()
+    data = Tabledetail.objects.all()
     context= {'data':data}
     return render(request,'table.html',context)
     
