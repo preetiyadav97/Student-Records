@@ -1,23 +1,89 @@
 {% extends "show.html" %}
 
 {% block body %}
+ <style>
+        body {
+            font-family: Arial, sans-serif;
+           
+       
+            height: 100vh;
+            margin: 0;
+        }
 
-<h2>Add new student details </h2>
+        .form-container {
+            justify-content: center;
+            align-items: center;
+            background: #ffffff;
+            padding: 25px 30px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
 
-<form action="" method="POST">
-  {% csrf_token %}
-  <label for="fname">Roll No.<br>
-  <input type="number" id="roll" name="roll"><br>
-  <br>
-  <label for="lname">Name :</label><br>
-  <input type="text" id="name" name="name"><br>
-  <br>
-  <label for="lname">Subject :</label><br>
-  <input type="text" id="sub" name="sub"><br>
-  <br>
-  <label for="lname">Marks:</label><br>
-  <input type="number" id="marks" name="marks"><br>
-  <br>
-  <input type="submit" value="Submit"> 
-</form>
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        label {
+            font-weight: bold;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        input[type="text"]:focus,
+        input[type="number"]:focus {
+            border-color: #667eea;
+        }
+
+        input[type="submit"] {
+            width: 100%;
+            padding: 10px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        input[type="submit"]:hover {
+            background: #5a67d8;
+        }
+    </style><br>
+<h2>Add new employee details </h2>
+
+<div class="form-container">
+    <h2>employee Form</h2>
+
+    <form action="" method="POST">
+        {% csrf_token %}
+
+   
+
+        <label>Name</label>
+        <input type="text" id="name" name="name" required>
+
+        <label>Phone Number</label>
+        <input type="number" id="phone" name="phone" required>
+        <label>Profile</label>
+        <input type="text" id="profile" name="profile" required>
+        <label>Salary</label>
+        <input type="number" id="salary" name="salary" required>
+
+        <input type="submit" value="Submit">
+    </form>
+</div>
 {% endblock body %}
